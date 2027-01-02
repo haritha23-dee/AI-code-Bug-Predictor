@@ -77,7 +77,22 @@ export default function UserDashboard() {
                 </div>
             )}
 
-            <div className="flex items-center justify-between flex-wrap gap-3"></div>
+            <div className="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h1 className="text-2xl font-bold tracking-tight text-text">Projects</h1>
+                    <p className="text-sm text-text-muted mt-0.5">
+                        Create a project to upload or paste code for analysis.
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    onClick={() => setCreating(true)}
+                    className="flex items-center gap-2 h-10 px-4 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm font-medium transition"
+                >
+                    <Plus size={16} />
+                    New Project
+                </button>
+            </div>
 
             {error && (
                 <div className="text-sm text-red-500 border border-red-500/30 bg-red-500/10 rounded-xl px-4 py-2">
@@ -120,11 +135,19 @@ export default function UserDashboard() {
             )}
 
             {projects.length === 0 ? (
-                <div className="glass-card rounded-2xl p-14 text-center text-text-muted">
-                    <div className="h-12 w-12 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-center mx-auto mb-4">
+                <div className="glass-card rounded-2xl p-14 text-center text-text-muted space-y-4">
+                    <div className="h-12 w-12 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-center mx-auto">
                         <FolderKanban size={22} className="text-accent" />
                     </div>
-                    No projects yet. Create one to get started.
+                    <p>No projects yet. Create one to get started.</p>
+                    <button
+                        type="button"
+                        onClick={() => setCreating(true)}
+                        className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm font-medium transition"
+                    >
+                        <Plus size={16} />
+                        New Project
+                    </button>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

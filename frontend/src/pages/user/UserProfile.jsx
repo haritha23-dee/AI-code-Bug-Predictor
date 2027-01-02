@@ -57,8 +57,9 @@ export default function UserProfile() {
         try {
             const res = await uploadAvatar(file);
             setProfile(res.data);
-            //refresh user profile
-            await refreshUser().catch(()=> {});    
+            if (typeof refreshUser === 'function') {
+                await refreshUser().catch(() => {});
+            }
         } catch (err) {
             setAvatarError(err.response?.data?.detail || 'Avatar upload failed');
         } finally {
